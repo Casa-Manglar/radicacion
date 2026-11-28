@@ -181,7 +181,7 @@ h1{font-size:clamp(32px,5.4vw,52px);text-transform:uppercase;text-wrap:balance;m
         <ul class="check" id="check">
           <li><label><input type="checkbox"><span>Mi nombre o razón social está en MAYÚSCULAS, sin comas ni puntos.</span></label></li>
           <li><label><input type="checkbox"><span>El número de documento va sin puntos ni guiones, y el NIT sin dígito de verificación.</span></label></li>
-          <li><label><input type="checkbox"><span>El número de cuenta de cobro o factura es el de mi documento (o la fecha día+mes si es reembolso).</span></label></li>
+          <li><label><input type="checkbox"><span>El número de cuenta de cobro o factura es el de mi documento (o la fecha día/mes si es reembolso, ej: 27/11).</span></label></li>
           <li><label><input type="checkbox"><span>El valor va solo en números: sin puntos, comas ni signo $.</span></label></li>
           <li><label><input type="checkbox"><span>Puse número de cuenta bancaria, no llave ni número de tarjeta.</span></label></li>
           <li><label><input type="checkbox"><span>Todos mis archivos son PDF y ninguno tiene contraseña.</span></label></li>
@@ -214,7 +214,7 @@ const SECS=[
   {n:3,h:"¿Qué vas a radicar?",p:"Cuenta de cobro, factura electrónica o reembolso de gastos. Es lo que escogiste arriba."}
  ]},
  {id:"cobro",t:"El cobro",d:"Qué cobras, a qué área y por cuánto.",f:[
-  {n:4,h:"Consecutivo de la cuenta de cobro o factura (o fecha del reembolso)",p:"Si es cuenta de cobro o factura, escribe su número (consecutivo) tal como aparece en el documento. No repitas números: si la última fue la 11, esta es la 12. Si es reembolso, escribe la fecha en que solicitas el reembolso, en números: día y luego mes, sin el año.",si:"12 (cuenta de cobro) o 2711 (reembolso pedido el 27 de noviembre)",no:"1 en todas tus cuentas"},
+    {n:4,var:1},
   {n:5,h:"Nombres y apellidos o razón social",p:"Todo en MAYÚSCULAS, sin comas ni puntos. Si es empresa, la razón social sin dígito de verificación.",si:"MARÍA FERNANDA PÉREZ GÓMEZ",no:"Empresa S.A.S."},
   {n:6,h:"Tipo de documento",p:"Cédula de ciudadanía, cédula de extranjería, PPT, pasaporte, NIT (sin dígito de verificación) o NIT extranjero."},
   {n:7,h:"Número de documento",p:"Sin puntos, guiones ni espacios. Si es NIT, sin el dígito de verificación.",si:"900123456",no:"900.123.456-7"},
@@ -240,9 +240,9 @@ const SECS=[
  ]}
 ];
 const NUM={
- cc:{p:"El número de tu cuenta de cobro. Es tu consecutivo: si la última que pasaste fue la 11, esta es la 12. No repitas números.",si:"12",no:"1 en todas tus cuentas"},
- fe:{p:"El número de la factura electrónica tal como aparece en el documento.",si:"El número exacto de tu factura",no:"Un número inventado"},
- re:{p:"Escribe la fecha en que envías el formulario, en números: día y luego mes, sin el año.",si:"2711 (27 de noviembre)",no:"14/11/2026"}
+ cc:{h:"Número de tu cuenta de cobro",p:"Escribe el número (consecutivo) de tu cuenta de cobro, tal como aparece en el documento. No repitas números: si la última que pasaste fue la 11, esta es la 12.",si:"12",no:"1 en todas tus cuentas"},
+ fe:{h:"Número de tu factura electrónica",p:"Escribe el número de tu factura electrónica, tal como aparece en el documento.",si:"El número exacto de tu factura",no:"Un número inventado"},
+ re:{h:"Fecha de tu solicitud de reembolso",p:"En caso de reembolso, escribe la fecha en la que envías el formulario: día y luego mes, en números y separados con /, sin el año.",si:"27/11",no:"27 de noviembre de 2026"}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idImg=document.querySelector('#errores .sec-h img').src;
@@ -253,7 +253,7 @@ function render(){
     const v=f.var?NUM[type]:f;
     const dim=f.skip&&f.skip.includes(type);
     const cc=f.cc?`<ul class="cc">${CC.map(c=>`<li><b>${esc(c[0])}</b>${c[1]?`<span>${esc(c[1])}</span>`:""}</li>`).join("")}</ul>`:"";
-    return `<li class="f${dim?" dim":""}"><span class="n">${f.n}</span><div><h3>${esc(f.h)}${f.opt?'<span class="tag">si aplica</span>':""}</h3><p>${esc(v.p)}</p>${cc}${ex(v.si,v.no)}${f.why?`<p class="why">${esc(f.why)}</p>`:""}</div></li>`}).join("")}</ol></section>`).join("");
+    return `<li class="f${dim?" dim":""}"><span class="n">${f.n}</span><div><h3>${esc(v.h)}${f.opt?'<span class="tag">si aplica</span>':""}</h3><p>${esc(v.p)}</p>${cc}${ex(v.si,v.no)}${f.why?`<p class="why">${esc(f.why)}</p>`:""}</div></li>`}).join("")}</ol></section>`).join("");
   const d=DOCS[type];
   document.getElementById("doclist").innerHTML=d.map(x=>`<li class="${x[2]?"opt":""}"><span class="pdf">PDF</span><div><strong>${esc(x[0])}</strong><em>${esc(x[1])}</em></div></li>`).join("");
   const req=d.filter(x=>!x[2]).length,opt=d.length-req;
