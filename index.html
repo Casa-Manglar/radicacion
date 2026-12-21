@@ -108,19 +108,21 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
 .links{background:var(--sand);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px)}
 .links h2{font-size:clamp(30px,3.4vw,46px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:28px}
 .links h2 .l{display:inline;font-size:.95em}
-.lk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1180px){.lk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lk-list li{border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;min-height:230px;transition:transform .4s var(--ease)}
 .lk-list li:nth-child(1){background:var(--y);transform:rotate(-1.2deg)}
 .lk-list li:nth-child(2){background:var(--lila);transform:rotate(.8deg)}
-.lk-list li:nth-child(3){background:var(--ink);color:var(--paper);transform:rotate(-.6deg)}
+.lk-list li:nth-child(3){background:var(--orange);transform:rotate(-.6deg)}
+.lk-list li:nth-child(4){background:var(--ink);color:var(--paper);transform:rotate(.6deg)}
 .lk-list li:hover{transform:rotate(0) translateY(-4px)}
 .lk-list b{font-size:clamp(22px,2vw,27px);line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
 .lk-list p{margin:0;font-size:16px;line-height:1.45;flex:1}
 .lk-list .acts{display:flex;gap:10px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--haas);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:12px 15px;border-radius:999px;border:1px solid currentColor;transition:background .2s,color .2s}
-.lk-list li:nth-child(-n+2) .pill:hover{background:var(--ink);color:var(--paper)}
-.lk-list li:nth-child(3) .pill{background:var(--y);color:var(--ink);border-color:var(--y)}
-.lk-list li:nth-child(3) .pill:hover{background:var(--paper);border-color:var(--paper)}
+.lk-list li:nth-child(-n+3) .pill:hover{background:var(--ink);color:var(--paper)}
+.lk-list li:nth-child(4) .pill{background:var(--y);color:var(--ink);border-color:var(--y)}
+.lk-list li:nth-child(4) .pill:hover{background:var(--paper);border-color:var(--paper)}
 
 /* secciones */
 .sec{padding:clamp(72px,9vw,128px) 0;position:relative}
@@ -414,7 +416,7 @@ details .in p:last-child{margin:0}
     <ul class="lk-list">
       <li><b>Plantilla de cuenta de cobro</b><p>¿No tienes formato? Usa la de Casa Manglar: llena la página 1 y guárdala en PDF.</p><div class="acts"><a class="pill" id="pl-docs" href="#" target="_blank" rel="noopener">Copia en Google Docs ↗</a><a class="pill" id="pl-word" href="#" target="_blank" rel="noopener">Descargar en Word ↗</a></div></li>
       <li><b>Tu RUT, gratis en la DIAN</b><p>Entra con tu tipo y número de documento y tu contraseña, y descarga la copia del RUT. Toma unos 5 minutos.</p><div class="acts"><a class="pill" id="rut-link" href="#" target="_blank" rel="noopener">Ir a la DIAN ↗</a></div></li>
-      <li><b>RUT de Casa Manglar</b><p>Para hacer tu cuenta de cobro o factura a nombre de Casa Manglar S.A.S., NIT 901425926-8.</p><div class="acts"><a class="pill" href="https://drive.google.com/file/d/1cmqV8jQMx7FB_7oHEZuYi0tWEv5zNs_z/view" target="_blank" rel="noopener">Ver el RUT de Casa Manglar ↗</a></div></li>
+      <li><b>RUT de Casa Manglar</b><p>Para hacer tu cuenta de cobro o factura a nombre de Casa Manglar S.A.S., NIT 901425926-8.</p><div class="acts"><a class="pill" href="https://drive.google.com/file/d/1cmqV8jQMx7FB_7oHEZuYi0tWEv5zNs_z/view" target="_blank" rel="noopener">Ver el RUT ↗</a></div></li>
       <li><b>El formulario de radicación</b><p>Cuando tengas tus PDF listos. Lo llenas una sola vez por cada cobro.</p><div class="acts"><a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSfE-ax8QmRMyeYT2VJRu3Jrcc5Hq9kxwNk3gV5wvQLmvoBNvA/viewform" target="_blank" rel="noopener">Ir al formulario ↗</a></div></li>
     </ul>
   </div>
