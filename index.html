@@ -474,7 +474,7 @@ details .in p:last-child{margin:0}
     </div>
     <ol class="errs">
       <li class="err"><span class="ix">1</span><div><h3>Radicar dos veces</h3><p>El mismo cobro enviado dos veces puede pagarse doble y luego toca devolverlo. Si te equivocaste, no vuelvas a radicar: avísale a tu contacto en Casa Manglar.</p></div></li>
-      <li class="err"><span class="ix">2</span><div><h3>Repetir el consecutivo</h3><p>Cada cuenta de cobro lleva un número distinto. Si siempre pones "1", no hay forma de saber cuál se está pagando.</p></div></li>
+      <li class="err"><span class="ix">2</span><div><h3>Repetir el número de la cuenta</h3><p>Cada cuenta de cobro lleva un número nuevo: busca la última que le pasaste a Casa Manglar y súmale 1 (si fue la 4, esta es la 5). Si es tu primera vez, es la 1. Si repites el número, no hay forma de saber cuál se está pagando.</p></div></li>
       <li class="err"><span class="ix">3</span><div><h3>Poner una llave</h3><p>Casa Manglar paga a número de cuenta. El banco no permite pagar a llaves ni a número de tarjeta.</p></div></li>
       <li class="err"><span class="ix">4</span><div><h3>PDF con contraseña</h3><p>Si el RUT o la certificación bancaria tienen clave, no se pueden revisar. Descárgalos de nuevo sin contraseña.</p></div></li>
       <li class="err"><span class="ix">5</span><div><h3>Fotos o pantallazos</h3><p>Los archivos deben ser PDF. Convierte la foto a PDF antes de subirla.</p></div></li>
@@ -570,12 +570,12 @@ const PLANTILLA="https://docs.google.com/document/d/13dUriS49RUumwEeL1_NWhmQDKg7
 // Portal de la DIAN donde se descarga la copia del RUT
 const RUT_URL="https://muisca.dian.gov.co/WebArquitectura/DefLogin.faces";
 const DOCS={
-  cc:[["Cuenta de cobro","Con su número (consecutivo) visible"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
+  cc:[["Cuenta de cobro","Con su número: el de tu última cuenta + 1"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
   fe:[["Factura electrónica","Con su número tal como lo emitiste"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT o documento fiscal","Sin contraseña. El RUT se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
   re:[["Facturas o recibos de lo que pagaste","Uno por cada compra, hasta 5 archivos. Si tienes más, únelos en un solo PDF"],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]]
 };
 // Centros de costos. El tercer valor (1) indica que quien contrató valida el cobro.
-const CC=[["AON","Eliana Rojas",1],["Influence","Laura Rodríguez, Sylvana Valderrama, Ma. Fernanda Díaz",1],["Productora","Julián Umbacia",1],["Management",""],["Body Shopping","Planta 8"],["Financiación","Colombina"],["Administración","Casa Manglar: trabajo general para la empresa"]];
+const CC=[["AON","Eliana Rojas",1],["Influence","Laura Rodríguez, Sylvana Valderrama, Ma. Fernanda Díaz",1],["Productora","Julián Umbacia",1],["Management","Talentos de Casa Manglar"],["Body Shopping","Planta 8"],["Financiación","Colombina"],["Administración","Casa Manglar: trabajo general para la empresa"]];
 const SECS=[
  {id:"datos",t:"Tus datos",d:"Para saber quién cobra y cómo contactarte.",f:[
   {n:1,h:"Correo electrónico",p:"El correo de la persona o empresa que cobra, aunque otra persona llene el formulario por ella. Ahí llegan la copia de las respuestas y los mensajes sobre la radicación. Forms lo pide al inicio."},
@@ -587,7 +587,7 @@ const SECS=[
   {n:5,h:"Nombres y apellidos o razón social",p:"Todo en MAYÚSCULAS, sin comas ni puntos. Si es empresa, la razón social.",si:"MARÍA FERNANDA PÉREZ GÓMEZ",no:"Empresa S.A.S.",t:"nom"},
   {n:6,h:"Tipo de documento",p:"Cédula de ciudadanía, cédula de extranjería, PPT, pasaporte, NIT (sin dígito de verificación) o NIT extranjero."},
   {n:7,h:"Número de documento",p:"Sin puntos, guiones ni espacios. Si es NIT, sin el dígito de verificación.",si:"900123456",no:"900.123.456-7",t:"doc"},
-  {n:8,h:"Centro de costos",cc:1,p:"Escoge el área para la que hiciste el trabajo. Si trabajas para Casa Manglar en general (administración, aseo, arriendo), escoge Administración (Casa Manglar). Si no sabes cuál es, pregúntale a quien te contrató."},
+  {n:8,h:"Centro de costos",cc:1,p:"Escoge el área para la que hiciste el trabajo. Si eres talento de Casa Manglar (creador de contenido representado por la Casa), escoge siempre Management. Si trabajas para Casa Manglar en general (administración, aseo, arriendo), escoge Administración (Casa Manglar). Si no sabes cuál es, pregúntale a quien te contrató."},
   {n:9,h:"Descripción breve",p:"Copia el concepto que escribiste en tu cuenta de cobro o factura: qué hiciste + marca o campaña + mes. Si es reembolso: qué pagaste, para qué y de qué mes.",si:"Edición de 4 videos campaña Navidad noviembre 2026",no:"Servicios"},
   {n:10,h:"Tipo de moneda",p:"Solo COP (pesos colombianos) o USD (dólares). No se reciben cobros en otras monedas."},
   {n:11,h:"Valor total a cobrar",p:"El valor completo, solo en números. Sin puntos, comas, espacios ni signo $. No lo escribas en miles: si cobras doscientos mil pesos, escribe 200000, no 200.",si:"200000",no:"200 o $200.000",t:"val"}
@@ -609,7 +609,7 @@ const SECS=[
  ]}
 ];
 const NUM={
- cc:{h:"Número de tu cuenta de cobro",p:"Escribe el número (consecutivo) de tu cuenta de cobro, tal como aparece en el documento. No repitas números: si la última que pasaste fue la 11, esta es la 12.",si:"12",no:"1 en todas tus cuentas"},
+ cc:{h:"Número de tu cuenta de cobro",p:"Cada cuenta de cobro que le pasas a Casa Manglar lleva un número nuevo, como las páginas de un cuaderno: 1, 2, 3, 4… Para saber cuál te toca: 1) busca la última cuenta de cobro que le pasaste a Casa Manglar; 2) mira qué número tiene; 3) súmale 1. Si es la primera vez que le cobras a Casa Manglar, tu número es el 1. Ese número va en el documento y el mismo número va aquí. No copies el número de otra persona ni el de este ejemplo.",si:"Mi última cuenta fue la 4, entonces esta es la 5",no:"Repetir el número de la cuenta anterior o poner siempre 1"},
  fe:{h:"Número de tu factura electrónica",p:"Escribe el número de tu factura electrónica, tal como aparece en el documento.",si:"El número exacto de tu factura",no:"Un número inventado"},
  re:{h:"Fecha de tu solicitud de reembolso",p:"Escribe la fecha en la que envías el formulario: día y luego mes, en números y separados con /, sin el año.",si:"27/11",no:"27 de noviembre de 2026",t:"fec"}
 };
