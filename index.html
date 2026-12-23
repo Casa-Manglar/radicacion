@@ -482,7 +482,7 @@ details .in p:last-child{margin:0}
       <li class="err"><span class="ix">5</span><div><h3>Fotos o pantallazos</h3><p>Los archivos deben ser PDF. Convierte la foto a PDF antes de subirla.</p></div></li>
       <li class="err"><span class="ix">6</span><div><h3>Planilla equivocada</h3><p>Se sube la planilla de seguridad social, no el comprobante de pago del banco.</p></div></li>
       <li class="err"><span class="ix">7</span><div><h3>Documentos editados</h3><p>Revisamos que cada documento sea el original. Si se ve editado o dice prueba o muestra, se devuelve y tu pago se frena.</p></div></li>
-      <li class="err"><span class="ix">8</span><div><h3>Cuenta de cobro sin firmar</h3><p>Tu cuenta de cobro tiene que estar firmada: a mano, con una imagen de tu firma o con firma digital. Si solo escribes tu nombre en el computador, no cuenta como firma.</p></div></li>
+      <li class="err"><span class="ix">8</span><div><h3>Cuenta de cobro sin firma</h3><p>La línea de firma no puede quedar vacía. Firma a mano, pega una imagen de tu firma o escribe tu nombre completo en el computador sobre esa línea. Y no olvides la fecha.</p></div></li>
       <li class="err"><span class="ix">9</span><div><h3>RUT de otro año</h3><p>El RUT tiene que estar descargado en el mismo año en que radicas. En 2026, uno descargado en 2026; desde enero de 2027, descárgalo otra vez. La fecha aparece en el RUT.</p></div></li>
     </ol>
   </div>
@@ -542,7 +542,7 @@ details .in p:last-child{margin:0}
         <li><label><input type="checkbox"><span>El número de cuenta de cobro o factura es el de mi documento (o la fecha día/mes si es reembolso, ej: 27/11).</span></label></li>
         <li><label><input type="checkbox"><span>El valor va completo y solo en números: sin puntos, comas ni signo $ (200000, no 200).</span></label></li>
         <li><label><input type="checkbox"><span>Puse número de cuenta bancaria, no llave ni número de tarjeta.</span></label></li>
-        <li><label><input type="checkbox"><span>Mi cuenta de cobro está firmada (a mano, con imagen de mi firma o firma digital).</span></label></li>
+        <li><label><input type="checkbox"><span>Mi cuenta de cobro tiene fecha y mi firma o mi nombre en la línea de firma.</span></label></li>
         <li><label><input type="checkbox"><span>Mi RUT está descargado este año.</span></label></li>
         <li><label><input type="checkbox"><span>Todos mis archivos son PDF y ninguno tiene contraseña.</span></label></li>
         <li><label><input type="checkbox"><span>Es la primera vez que radico este cobro.</span></label></li>
@@ -576,7 +576,7 @@ const PLANTILLA="https://docs.google.com/document/d/13dUriS49RUumwEeL1_NWhmQDKg7
 // Portal de la DIAN donde se descarga la copia del RUT
 const RUT_URL="https://muisca.dian.gov.co/WebArquitectura/DefLogin.faces";
 const DOCS={
-  cc:[["Cuenta de cobro","Con su número (el de tu última cuenta + 1) y firmada por ti"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
+  cc:[["Cuenta de cobro","Con su número (el de tu última cuenta + 1), fecha y firma"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
   fe:[["Factura electrónica","Con su número tal como lo emitiste"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT o documento fiscal","Descargado este año y sin contraseña. El RUT se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
   re:[["Facturas o recibos de lo que pagaste","Uno por cada compra, hasta 5 archivos. Si tienes más, únelos en un solo PDF"],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]]
 };
@@ -599,7 +599,7 @@ const SECS=[
   {n:11,h:"Valor total a cobrar",p:"El valor completo, solo en números. Sin puntos, comas, espacios ni signo $. No lo escribas en miles: si cobras doscientos mil pesos, escribe 200000, no 200.",si:"200000",no:"200 o $200.000",t:"val"}
  ]},
  {id:"documentos",t:"Documentos",d:"Todo en PDF, sin contraseña y de máximo 10 MB.",f:[
-  {n:12,h:"Cuenta de cobro, factura electrónica o facturas del reembolso",p:"Si es cuenta de cobro, debe estar firmada por ti: a mano, con una imagen de tu firma o con firma digital. Escribir tu nombre en el computador no cuenta como firma. Si es factura, sube la factura. Si es reembolso, sube las facturas o recibos de lo que pagaste. Puedes subir hasta 5 archivos; si tienes más, únelos en un solo PDF."},
+  {n:12,h:"Cuenta de cobro, factura electrónica o facturas del reembolso",p:"Si es cuenta de cobro, debe tener fecha y tu firma en la línea de firma: sirve a mano, con imagen de tu firma, con firma digital o con tu nombre escrito en el computador. Si es factura, sube la factura. Si es reembolso, sube las facturas o recibos de lo que pagaste. Puedes subir hasta 5 archivos; si tienes más, únelos en un solo PDF."},
   {n:13,h:"Planilla de seguridad social",opt:1,skip:["re"],p:"Si cobras más de $1.750.905 y eres persona natural. Sube la planilla pagada del mes que estás cobrando, no el comprobante de pago del banco.",why:"No aplica para reembolsos."}
  ]},
  {id:"pago",t:"Datos de pago",d:"Para que la plata llegue a la cuenta correcta.",f:[
