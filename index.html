@@ -241,6 +241,8 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
 .err:nth-child(5){--i:4;--r:-1deg;background:var(--sand)}
 .err:nth-child(6){--i:5;--r:.7deg;background:var(--lila)}
 .err:nth-child(7){--i:6;--r:-.4deg;background:var(--orange)}
+.err:nth-child(8){--i:7;--r:.8deg;background:var(--y)}
+.err:nth-child(9){--i:8;--r:-.9deg;background:var(--paper)}
 .err .ix{font:400 clamp(64px,8vw,104px)/.8 var(--lastik);letter-spacing:-.03em}
 .err h3{font-size:clamp(24px,2.6vw,34px);line-height:1;text-transform:uppercase;letter-spacing:-.015em}
 .err p{margin:10px 0 0;font-size:17px;max-width:52ch}
@@ -480,6 +482,8 @@ details .in p:last-child{margin:0}
       <li class="err"><span class="ix">5</span><div><h3>Fotos o pantallazos</h3><p>Los archivos deben ser PDF. Convierte la foto a PDF antes de subirla.</p></div></li>
       <li class="err"><span class="ix">6</span><div><h3>Planilla equivocada</h3><p>Se sube la planilla de seguridad social, no el comprobante de pago del banco.</p></div></li>
       <li class="err"><span class="ix">7</span><div><h3>Documentos editados</h3><p>Revisamos que cada documento sea el original. Si se ve editado o dice prueba o muestra, se devuelve y tu pago se frena.</p></div></li>
+      <li class="err"><span class="ix">8</span><div><h3>Cuenta de cobro sin firmar</h3><p>Tu cuenta de cobro tiene que estar firmada: a mano, con una imagen de tu firma o con firma digital. Si solo escribes tu nombre en el computador, no cuenta como firma.</p></div></li>
+      <li class="err"><span class="ix">9</span><div><h3>RUT de otro año</h3><p>El RUT tiene que estar descargado en el mismo año en que radicas. En 2026, uno descargado en 2026; desde enero de 2027, descárgalo otra vez. La fecha aparece en el RUT.</p></div></li>
     </ol>
   </div>
 </section>
@@ -538,11 +542,13 @@ details .in p:last-child{margin:0}
         <li><label><input type="checkbox"><span>El número de cuenta de cobro o factura es el de mi documento (o la fecha día/mes si es reembolso, ej: 27/11).</span></label></li>
         <li><label><input type="checkbox"><span>El valor va completo y solo en números: sin puntos, comas ni signo $ (200000, no 200).</span></label></li>
         <li><label><input type="checkbox"><span>Puse número de cuenta bancaria, no llave ni número de tarjeta.</span></label></li>
+        <li><label><input type="checkbox"><span>Mi cuenta de cobro está firmada (a mano, con imagen de mi firma o firma digital).</span></label></li>
+        <li><label><input type="checkbox"><span>Mi RUT está descargado este año.</span></label></li>
         <li><label><input type="checkbox"><span>Todos mis archivos son PDF y ninguno tiene contraseña.</span></label></li>
         <li><label><input type="checkbox"><span>Es la primera vez que radico este cobro.</span></label></li>
       </ul>
       <aside class="score" id="score" aria-live="polite">
-        <div class="big"><span id="scn">0</span><small>/<span id="sct">7</span></small></div>
+        <div class="big"><span id="scn">0</span><small>/<span id="sct">9</span></small></div>
         <p id="scm">Revisa los puntos de la lista.</p>
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfE-ax8QmRMyeYT2VJRu3Jrcc5Hq9kxwNk3gV5wvQLmvoBNvA/viewform" target="_blank" rel="noopener">Ir al formulario <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
       </aside>
@@ -570,9 +576,9 @@ const PLANTILLA="https://docs.google.com/document/d/13dUriS49RUumwEeL1_NWhmQDKg7
 // Portal de la DIAN donde se descarga la copia del RUT
 const RUT_URL="https://muisca.dian.gov.co/WebArquitectura/DefLogin.faces";
 const DOCS={
-  cc:[["Cuenta de cobro","Con su número: el de tu última cuenta + 1"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
-  fe:[["Factura electrónica","Con su número tal como lo emitiste"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT o documento fiscal","Sin contraseña. El RUT se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
-  re:[["Facturas o recibos de lo que pagaste","Uno por cada compra, hasta 5 archivos. Si tienes más, únelos en un solo PDF"],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]]
+  cc:[["Cuenta de cobro","Con su número (el de tu última cuenta + 1) y firmada por ti"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
+  fe:[["Factura electrónica","Con su número tal como lo emitiste"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT o documento fiscal","Descargado este año y sin contraseña. El RUT se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
+  re:[["Facturas o recibos de lo que pagaste","Uno por cada compra, hasta 5 archivos. Si tienes más, únelos en un solo PDF"],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]]
 };
 // Centros de costos. El tercer valor (1) indica que quien contrató valida el cobro.
 const CC=[["AON","Eliana Rojas",1],["Influence","Laura Rodríguez, Sylvana Valderrama, Ma. Fernanda Díaz",1],["Productora","Julián Umbacia",1],["Management","Talentos de Casa Manglar"],["Body Shopping","Planta 8"],["Financiación","Colombina"],["Administración","Casa Manglar: trabajo general para la empresa"]];
@@ -593,7 +599,7 @@ const SECS=[
   {n:11,h:"Valor total a cobrar",p:"El valor completo, solo en números. Sin puntos, comas, espacios ni signo $. No lo escribas en miles: si cobras doscientos mil pesos, escribe 200000, no 200.",si:"200000",no:"200 o $200.000",t:"val"}
  ]},
  {id:"documentos",t:"Documentos",d:"Todo en PDF, sin contraseña y de máximo 10 MB.",f:[
-  {n:12,h:"Cuenta de cobro, factura electrónica o facturas del reembolso",p:"Si es cuenta de cobro o factura, sube ese documento. Si es reembolso, sube las facturas o recibos de lo que pagaste. Puedes subir hasta 5 archivos; si tienes más, únelos en un solo PDF."},
+  {n:12,h:"Cuenta de cobro, factura electrónica o facturas del reembolso",p:"Si es cuenta de cobro, debe estar firmada por ti: a mano, con una imagen de tu firma o con firma digital. Escribir tu nombre en el computador no cuenta como firma. Si es factura, sube la factura. Si es reembolso, sube las facturas o recibos de lo que pagaste. Puedes subir hasta 5 archivos; si tienes más, únelos en un solo PDF."},
   {n:13,h:"Planilla de seguridad social",opt:1,skip:["re"],p:"Si cobras más de $1.750.905 y eres persona natural. Sube la planilla pagada del mes que estás cobrando, no el comprobante de pago del banco.",why:"No aplica para reembolsos."}
  ]},
  {id:"pago",t:"Datos de pago",d:"Para que la plata llegue a la cuenta correcta.",f:[
@@ -603,7 +609,7 @@ const SECS=[
  ]},
  {id:"soportes",t:"Soportes",d:"Los documentos que respaldan tu pago.",f:[
   {n:17,h:"Documento de identidad",p:"Copia en PDF."},
-  {n:18,h:"RUT o documento fiscal",p:"En PDF y sin contraseña. Si no lo tienes, descárgalo gratis en la DIAN: entra con tu tipo y número de documento y tu contraseña, y descarga la copia del RUT. Toma unos 5 minutos. Si no recuerdas la contraseña o no tienes cuenta, ahí mismo puedes recuperarla o habilitarla.",link:{t:"Ir a la DIAN para descargar el RUT ↗",u:RUT_URL}},
+  {n:18,h:"RUT o documento fiscal",p:"En PDF, sin contraseña y descargado este año: si radicas en 2026, el RUT debe ser descargado en 2026; desde enero de 2027, uno descargado en 2027. La fecha aparece en el RUT (Generado el). Si no lo tienes o es de otro año, descárgalo gratis en la DIAN: entra con tu tipo y número de documento y tu contraseña, y descarga la copia del RUT. Toma unos 5 minutos. Si no recuerdas la contraseña o no tienes cuenta, ahí mismo puedes recuperarla o habilitarla.",link:{t:"Ir a la DIAN para descargar el RUT ↗",u:RUT_URL}},
   {n:19,h:"Certificación bancaria",p:"En PDF, sin contraseña y expedida hace máximo 6 meses. La descargas desde la app o la página de tu banco. Debe coincidir con el número de cuenta que escribiste."},
   {n:20,h:"Autorización de datos personales",p:"Marca “Sí, autorizo” para que Casa Manglar pueda tratar tus datos y procesar tu pago (Ley 1581 de 2012)."}
  ]}
