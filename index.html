@@ -576,7 +576,7 @@ const PLANTILLA="https://docs.google.com/document/d/13dUriS49RUumwEeL1_NWhmQDKg7
 // Portal de la DIAN donde se descarga la copia del RUT
 const RUT_URL="https://muisca.dian.gov.co/WebArquitectura/DefLogin.faces";
 const DOCS={
-  cc:[["Cuenta de cobro","Con su número (el de tu última cuenta + 1), fecha y firma"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
+  cc:[["Cuenta de cobro","Con su número (el de tu última cuenta + 1), fecha, firma y la misma dirección de tu RUT"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
   fe:[["Factura electrónica","Con su número tal como lo emitiste"],["Planilla de seguridad social","Si cobras más de $1.750.905 y eres persona natural",1],["Documento de identidad","Copia de la cédula u otro documento"],["RUT o documento fiscal","Descargado este año y sin contraseña. El RUT se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]],
   re:[["Facturas o recibos de lo que pagaste","Uno por cada compra, hasta 5 archivos. Si tienes más, únelos en un solo PDF"],["Documento de identidad","Copia de la cédula u otro documento"],["RUT","Descargado este año y sin contraseña. Se descarga gratis en la DIAN",0,RUT_URL],["Certificación bancaria","Sin contraseña y expedida hace máximo 6 meses"]]
 };
@@ -590,7 +590,7 @@ const SECS=[
  ]},
  {id:"cobro",t:"El cobro",d:"Qué cobras, a qué área y por cuánto.",f:[
   {n:4,var:1},
-  {n:5,h:"Nombres y apellidos o razón social",p:"Todo en MAYÚSCULAS, sin comas ni puntos. Si es empresa, la razón social.",si:"MARÍA FERNANDA PÉREZ GÓMEZ",no:"Empresa S.A.S.",t:"nom"},
+  {n:5,h:"Nombres y apellidos o razón social",p:"Exactamente como aparece en tu RUT: todos tus nombres y todos tus apellidos, sin que falte ninguno. En MAYÚSCULAS, sin comas ni puntos. Si es empresa, la razón social. El mismo nombre va en tu cuenta de cobro.",si:"MARÍA FERNANDA PÉREZ GÓMEZ",no:"MARÍA PÉREZ (si tu RUT dice María Fernanda Pérez Gómez)",t:"nom"},
   {n:6,h:"Tipo de documento",p:"Cédula de ciudadanía, cédula de extranjería, PPT, pasaporte, NIT (sin dígito de verificación) o NIT extranjero."},
   {n:7,h:"Número de documento",p:"Sin puntos, guiones ni espacios. Si es NIT, sin el dígito de verificación.",si:"900123456",no:"900.123.456-7",t:"doc"},
   {n:8,h:"Centro de costos",cc:1,p:"Escoge el área para la que hiciste el trabajo. Si eres talento de Casa Manglar (creador de contenido representado por la Casa), escoge siempre Management. Si trabajas para Casa Manglar en general (administración, aseo, arriendo), escoge Administración (Casa Manglar). Si no sabes cuál es, pregúntale a quien te contrató."},
@@ -599,7 +599,7 @@ const SECS=[
   {n:11,h:"Valor total a cobrar",p:"El valor completo, solo en números. Sin puntos, comas, espacios ni signo $. No lo escribas en miles: si cobras doscientos mil pesos, escribe 200000, no 200.",si:"200000",no:"200 o $200.000",t:"val"}
  ]},
  {id:"documentos",t:"Documentos",d:"Todo en PDF, sin contraseña y de máximo 10 MB.",f:[
-  {n:12,h:"Cuenta de cobro, factura electrónica o facturas del reembolso",p:"Si es cuenta de cobro, debe tener fecha y tu firma en la línea de firma: sirve a mano, con imagen de tu firma, con firma digital o con tu nombre escrito en el computador. Si es factura, sube la factura. Si es reembolso, sube las facturas o recibos de lo que pagaste. Puedes subir hasta 5 archivos; si tienes más, únelos en un solo PDF."},
+  {n:12,h:"Cuenta de cobro, factura electrónica o facturas del reembolso",p:"Si es cuenta de cobro, tu nombre completo y tu dirección deben ser los mismos de tu RUT, y debe tener fecha y tu firma en la línea de firma: sirve a mano, con imagen de tu firma, con firma digital o con tu nombre escrito en el computador. Si es factura, sube la factura. Si es reembolso, sube las facturas o recibos de lo que pagaste. Puedes subir hasta 5 archivos; si tienes más, únelos en un solo PDF."},
   {n:13,h:"Planilla de seguridad social",opt:1,skip:["re"],p:"Si cobras más de $1.750.905 y eres persona natural. Sube la planilla pagada del mes que estás cobrando, no el comprobante de pago del banco.",why:"No aplica para reembolsos."}
  ]},
  {id:"pago",t:"Datos de pago",d:"Para que la plata llegue a la cuenta correcta.",f:[
